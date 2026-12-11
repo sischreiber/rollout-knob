@@ -4,7 +4,7 @@ rollout-knob is a small hardware side project that puts a physical dial in front
 
 A KY-040 rotary encoder sets the percentage, an OLED shows it, a Node.js backend writes it into Remote Config, and a static page reflects the change on its next poll. The whole loop runs on my own hardware and network.
 
-## The blog post
+## Blog post
 
 I wrote about the project in [I Built a Mechanical Knob That Controls Feature Rollouts](https://www.sischreiber.com/posts/knob/): why I connected Firebase Remote Config to an Arduino, and how a knob turn travels from the dial to a live web page.
 
