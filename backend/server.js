@@ -94,17 +94,31 @@ app.get("/rollout", requireApiKey, async (_req, res) => {
 app.post("/rollout", requireApiKey, async (req, res) => {
   const parsed = parseRolloutValue(req.body);
   if (parsed.error) {
+    console.log(
+      `[${new Date().toISOString()}] POST /rollout rejected: ${parsed.error}`
+    );
     return res.status(400).json({ error: parsed.error });
   }
 
+  const clientIp = req.ip || req.socket.remoteAddress;
+  console.log(
+    `[${new Date().toISOString()}] Received rollout_percentage: ${parsed.value} from ${clientIp}`
+  );
+
   try {
     await publishRolloutPercentage(parsed.value);
+    console.log(
+      `[${new Date().toISOString()}] Published rollout_percentage: ${parsed.value}`
+    );
     res.json({
       ok: true,
       rollout_percentage: parsed.value,
       published_at: new Date().toISOString(),
     });
   } catch (error) {
+    console.error(
+      `[${new Date().toISOString()}] Publish failed: ${error.message}`
+    );
     res.status(500).json({ error: error.message });
   }
 });
